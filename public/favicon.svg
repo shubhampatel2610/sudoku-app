@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Sudoku Master Logo">
+  <rect x="1" y="1" width="8" height="8" rx="1.5" fill="rgba(124,106,247,0.25)" />
+  <rect x="11" y="1" width="8" height="8" rx="1.5" fill="rgba(124,106,247,0.25)" />
+  <rect x="21" y="1" width="8" height="8" rx="1.5" fill="#7c6af7" />
+  <rect x="1" y="11" width="8" height="8" rx="1.5" fill="rgba(124,106,247,0.25)" />
+  <rect x="11" y="11" width="8" height="8" rx="1.5" fill="#7c6af7" />
+  <rect x="21" y="11" width="8" height="8" rx="1.5" fill="rgba(124,106,247,0.25)" />
+  <rect x="1" y="21" width="8" height="8" rx="1.5" fill="#7c6af7" />
+  <rect x="11" y="21" width="8" height="8" rx="1.5" fill="rgba(124,106,247,0.25)" />
+  <rect x="21" y="21" width="8" height="8" rx="1.5" fill="rgba(124,106,247,0.25)" />
+</svg>
