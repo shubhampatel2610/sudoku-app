@@ -1,0 +1,454 @@
+@import "primeicons/primeicons.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap");
+
+/* ─── CSS Variables / Design Tokens ────────────────────────────────────────── */
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: #16161f;
+  --bg-cell: #1c1c28;
+  --bg-cell-hover: #22223a;
+  --bg-cell-prefilled: #13131e;
+
+  --accent-primary: #7c6af7;
+  --accent-secondary: #5b50cc;
+  --accent-glow: rgba(124, 106, 247, 0.35);
+  --accent-subtle: rgba(124, 106, 247, 0.12);
+
+  --text-primary: #f0eff8;
+  --text-secondary: #9898b8;
+  --text-muted: #55556a;
+  --text-prefilled: #c8c5ff;
+  --text-user: #7cefb8;
+
+  --border-default: rgba(255, 255, 255, 0.07);
+  --border-accent: rgba(124, 106, 247, 0.45);
+  --border-box: rgba(124, 106, 247, 0.3);
+
+  --cell-size: 52px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --font-display: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --shadow-card: 0 4px 40px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 30px var(--accent-glow);
+}
+
+/* ─── Base Reset ────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-secondary);
+  border-radius: 3px;
+}
+
+/* ─── Typography Utilities ──────────────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ─── PrimeReact — Button overrides ────────────────────────────────────────── */
+.p-button {
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  border-radius: var(--radius-sm) !important;
+  transition: all 0.2s ease !important;
+  padding: 0.5rem 1.24rem !important;
+
+  .p-button-icon {
+    margin-right: 0.5rem !important;
+  }
+}
+
+.p-button.btn-primary {
+  background: var(--accent-primary) !important;
+  border: 1.5px solid var(--accent-primary) !important;
+  color: #fff !important;
+}
+
+.p-button.btn-primary:hover:not(:disabled) {
+  background: var(--accent-secondary) !important;
+  border-color: var(--accent-secondary) !important;
+  box-shadow: var(--shadow-glow) !important;
+  transform: translateY(-1px) !important;
+}
+
+.p-button.btn-primary:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+.p-button.btn-secondary {
+  background: transparent !important;
+  border: 1.5px solid var(--border-accent) !important;
+  color: var(--accent-primary) !important;
+}
+
+.p-button.btn-secondary:hover:not(:disabled) {
+  background: var(--accent-subtle) !important;
+  border-color: var(--accent-primary) !important;
+  transform: translateY(-1px) !important;
+}
+
+.p-button.btn-secondary:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+.p-button.btn-ghost {
+  background: transparent !important;
+  border: 1px solid var(--border-default) !important;
+  color: var(--text-secondary) !important;
+  padding: 0.55rem 1.2rem !important;
+  font-size: 0.82rem !important;
+}
+
+.p-button.btn-ghost:hover:not(:disabled) {
+  border-color: var(--border-accent) !important;
+  color: var(--accent-primary) !important;
+}
+
+/* ─── PrimeReact — InputText overrides ─────────────────────────────────────── */
+.p-inputtext {
+  font-family: var(--font-mono) !important;
+  background: var(--bg-cell) !important;
+  border: 1.5px solid var(--border-default) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: border-color 0.15s, box-shadow 0.15s !important;
+}
+
+.p-inputtext:focus {
+  outline: none !important;
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 3px var(--accent-subtle) !important;
+}
+
+.p-inputtext::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* ─── PrimeReact — Dropdown / Select overrides ──────────────────────────────── */
+.p-dropdown {
+  background: var(--bg-cell) !important;
+  border: 1.5px solid var(--border-default) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.25rem 0.5rem !important;
+}
+
+.p-dropdown:not(.p-disabled):hover {
+  border-color: var(--accent-primary) !important;
+}
+
+.p-dropdown:not(.p-disabled).p-focus {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 3px var(--accent-subtle) !important;
+}
+
+.p-dropdown .p-dropdown-label {
+  color: var(--text-primary) !important;
+  font-family: var(--font-mono) !important;
+
+  &.p-inputtext {
+    border: none !important;
+  }
+}
+
+.p-dropdown-panel {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-accent) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.p-dropdown-item {
+  color: var(--text-secondary) !important;
+  font-family: var(--font-mono) !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.p-dropdown-item:hover,
+.p-dropdown-item.p-highlight {
+  background: var(--accent-subtle) !important;
+  color: var(--accent-primary) !important;
+}
+
+/* ─── PrimeReact — Toast overrides ──────────────────────────────────────────── */
+.p-toast .p-toast-message {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-accent) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-mono) !important;
+  padding: 1rem 1.25rem !important;
+
+  .p-toast-message-content {
+    display: flex !important;
+    gap: 0.75rem !important;
+  }
+}
+
+..p-toast .p-toast-message .p-toast-summary {
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+}
+
+.p-toast .p-toast-message {
+  max-width: 100% !important;
+  min-width: 240px !important;
+  width: auto !important;
+  word-break: break-word !important;
+  font-size: 0.95rem !important;
+  line-height: 1.4 !important;
+}
+
+.p-toast .p-toast-message .p-toast-message-content {
+  flex-wrap: wrap !important;
+}
+
+@media (max-width: 640px) {
+  .p-toast {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: min(100%, calc(100vw - 1rem)) !important;
+  }
+
+  .p-toast .p-toast-message {
+    padding: 0.75rem 0.9rem !important;
+    font-size: 0.92rem !important;
+  }
+
+  .p-toast .p-toast-message .p-toast-summary {
+    font-size: 0.98rem !important;
+  }
+}
+
+.p-toast .p-toast-message.p-toast-message-success {
+  border-left: 3px solid #7cefb8 !important;
+}
+
+.p-toast .p-toast-message.p-toast-message-error {
+  border-left: 3px solid #ff6b7a !important;
+}
+
+.p-toast .p-toast-message.p-toast-message-info {
+  border-left: 3px solid var(--accent-primary) !important;
+}
+
+.p-toast .p-toast-icon-close {
+  display: none !important;
+}
+
+.p-toast .p-toast-icon-close:hover {
+  color: var(--text-primary) !important;
+}
+
+/* ─── Sudoku Grid ────────────────────────────────────────────────────────────── */
+.sudoku-grid {
+  display: grid;
+  width: 100%;
+  max-width: min(calc(var(--cell-size) * 9), calc(100vw - 2rem));
+  aspect-ratio: 1;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  border: 2px solid var(--border-box);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-card), 0 0 60px rgba(124, 106, 247, 0.08);
+}
+
+.sudoku-cell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-cell);
+  border: 1px solid var(--border-default);
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-weight: 600;
+  color: var(--text-user);
+  transition: background 0.15s, box-shadow 0.15s;
+  position: relative;
+  cursor: text;
+}
+
+.sudoku-cell.prefilled {
+  background: var(--bg-cell-prefilled);
+  color: var(--text-prefilled);
+  cursor: default;
+}
+
+.sudoku-cell.selected {
+  background: var(--bg-cell-hover);
+  box-shadow: inset 0 0 0 2px var(--accent-primary);
+  z-index: 1;
+}
+
+.sudoku-cell.solved-reveal {
+  color: #7cefb8;
+  animation: cellReveal 0.3s ease forwards;
+}
+
+/* Box borders — thick right border after col 3 and 6 */
+.sudoku-cell[data-col="2"],
+.sudoku-cell[data-col="5"] {
+  border-right: 2px solid var(--border-box);
+}
+
+/* Thick bottom border after row 3 and 6 */
+.sudoku-cell[data-row="2"],
+.sudoku-cell[data-row="5"] {
+  border-bottom: 2px solid var(--border-box);
+}
+
+.sudoku-cell input {
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: inherit;
+  caret-color: var(--accent-primary);
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes cellReveal {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 28px var(--accent-glow);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ─── Page layout helpers ─────────────────────────────────────────────────────── */
+.page-container {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 2rem;
+}
+
+/* ─── Background noise texture ──────────────────────────────────────────────── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* Radial gradient background */
+body::after {
+  content: "";
+  position: fixed;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(ellipse, rgba(124, 106, 247, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure content is above pseudo-elements */
+#__next {
+  position: relative;
+  z-index: 1;
+}
